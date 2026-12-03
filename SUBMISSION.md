@@ -3,7 +3,8 @@
 1. Chạy `python run.py preflight`, `python run.py test`, `python run.py all` và `python evaluate.py` từ thư mục lab. Test của phần stretch chưa làm được báo `skipped` và không làm `test` thất bại.
 2. Chạy `python run.py init-report`, rồi điền và lưu `submission/REPORT.md` và `submission/REFLECTION.md`. Dùng kết quả vừa sinh để dẫn bằng chứng. Lệnh init giữ tệp đã tồn tại.
 3. Chạy `python run.py submit-check`. Kết quả `SẴN SÀNG NỘP (không phải điểm chính thức)` xác nhận các kiểm tra đóng gói đã đạt. Dòng `CẢNH BÁO` (chưa gắn commit, mã sửa sau lần chấm) không chặn nhưng cần xử lý trước khi nộp.
-4. Commit mã và tệp nộp vào repo private `ai20k-gd2-t2d20-<mssv>`, mời giảng viên và cấp quyền đọc. Chạy `git rev-parse HEAD` và nộp URL repo cùng SHA 40 ký tự của commit cuối trên LMS.
+4. Chạy `python3 -m labkit` (Windows: `py -m labkit`). Lệnh kiểm hình thức: tệp frozen còn nguyên, không còn marker TODO của core, đủ tệp trong `results/`, báo cáo đã điền, không có key hay `.env` trong repo. Dòng `✗` là lỗi cần sửa, dòng `!` là cảnh báo. Kết quả `Sẵn sàng nộp.` không phải điểm.
+5. Tạo repo **private** tên `K5-L3L4-Track2-DAY20-HoVaTen-MSSV-Quality-Governance`, đẩy mã và tệp nộp lên nhánh `main`, mời giảng viên với quyền đọc. Chạy `git rev-parse HEAD` và nộp URL repo cùng SHA 40 ký tự của commit cuối trên LMS.
 
 | Nhóm | Đường dẫn |
 |---|---|

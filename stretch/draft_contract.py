@@ -19,7 +19,7 @@ def run(out):
     Xử lý YAML sai hoặc YAML bọc trong code fence. Mặc định mock.
     Mẫu tối đa 50 lần nhận cho bản nháp mock có 4 sai lệch.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và B-M1 s97.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và B-M1 s97.
     """
     raise NotImplementedError("TODO S5: run")
 

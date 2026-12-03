@@ -10,6 +10,6 @@ def check_training(rows):
     Feature đúng mốc dự báo được chấp nhận. Một đơn có thể có nhiều hàng trong cùng split.
     Một đơn xuất hiện ở 2 split dẫn đến HOLD.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch8 s83–s92.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch8 s83–s92.
     """
     raise NotImplementedError("TODO S7: check_training")

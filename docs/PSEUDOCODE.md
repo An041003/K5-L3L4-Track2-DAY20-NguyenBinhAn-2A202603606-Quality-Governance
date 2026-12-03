@@ -32,7 +32,7 @@ contract_gate (sau phần cấp sẵn):
   chạy fixture_valid (migration chỉ truyền khi major):   BLOCK hoặc PASS
 ```
 
-Lập tập tên cột mất, thêm và chung. Với cột chung, so kiểu, tính bắt buộc, miền và mô tả. So khóa chính riêng. Từ danh sách thay đổi, chọn mức bump mạnh nhất. Kiểm từng điều kiện có thể chặn theo thứ tự trong [CONTRACT_RULES](docs/CONTRACT_RULES.md). Mỗi lần gặp BLOCK, xác định fixture đã chạy chưa. Trong workflow, viết rõ đường dẫn nào thuộc base và đường dẫn nào thuộc head.
+Lập tập tên cột mất, thêm và chung. Với cột chung, so kiểu, tính bắt buộc, miền và mô tả. So khóa chính riêng. Từ danh sách thay đổi, chọn mức bump mạnh nhất. Kiểm từng điều kiện có thể chặn theo thứ tự trong [CONTRACT_RULES](CONTRACT_RULES.md). Mỗi lần gặp BLOCK, xác định fixture đã chạy chưa. Trong workflow, viết rõ đường dẫn nào thuộc base và đường dẫn nào thuộc head.
 
 ## CP4 · Lineage
 
@@ -50,7 +50,7 @@ Vẽ vòng đời của một job trước khi dựng event. Một output thành
 
 ## CP5 · Quản trị
 
-Tách nhận dạng toàn giá trị khỏi tìm span trong câu. Bảng định dạng ở [POLICY](docs/POLICY.md#định-dạng-dữ-liệu-định-danh). Với span, dùng lookbehind `(?<!...)` và lookahead `(?!...)` quanh mẫu, gộp ba mẫu bằng named group và `re.finditer` để không chồng lấp. Tự thử mã nghiệp vụ, hotline và số tiền trước khi đo precision và recall. So offset cuối loại trừ với fixture. Đặt nhãn từ ý nghĩa cột và kết quả lấy mẫu. Với PDP, viết ca từ chối cho từng lý do rồi thêm ca cho phép. Với PEP, theo dõi số lần gọi ở nhánh deny. Chỉ lấy projection cần thiết và bind vùng được cấp trong Decision.
+Tách nhận dạng toàn giá trị khỏi tìm span trong câu. Bảng định dạng ở [POLICY](POLICY.md#định-dạng-dữ-liệu-định-danh). Với span, dùng lookbehind `(?<!...)` và lookahead `(?!...)` quanh mẫu, gộp ba mẫu bằng named group và `re.finditer` để không chồng lấp. Tự thử mã nghiệp vụ, hotline và số tiền trước khi đo precision và recall. So offset cuối loại trừ với fixture. Đặt nhãn từ ý nghĩa cột và kết quả lấy mẫu. Với PDP, viết ca từ chối cho từng lý do rồi thêm ca cho phép. Với PEP, theo dõi số lần gọi ở nhánh deny. Chỉ lấy projection cần thiết và bind vùng được cấp trong Decision.
 
 ## S1–S14 · Stretch
 
@@ -64,4 +64,4 @@ Tách nhận dạng toàn giá trị khỏi tìm span trong câu. Bảng định
 - S13 dựng danh sách họ metric, mỗi họ một cặp HELP/TYPE rồi các mẫu đã sắp. Viết hàm thoát nhãn riêng và thử với giá trị có dấu nháy.
 - S14 đổi đơn vị sang ngày qua bảng tra, ném lỗi với đơn vị lạ. Với hồ sơ vi phạm, so hạn với mốc tròn 5 năm sau ngày khắc phục. Đếm ngày làm việc bằng vòng lặp từng ngày, bỏ thứ Bảy, Chủ nhật và ngày nghỉ.
 
-[Xem lệnh và đầu ra stretch](docs/STRETCH.md)
+[Xem lệnh và đầu ra stretch](STRETCH.md)

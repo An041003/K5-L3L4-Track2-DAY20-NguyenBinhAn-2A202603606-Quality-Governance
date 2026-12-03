@@ -19,7 +19,7 @@ def replay(events, url, out):
     Xác thực schema mỗi event trước khi gửi. Phân biệt lỗi HTTP với mã 200 hoặc 201.
     Ca full gửi 8 event. Run A nhận 8 mã HTTP 201.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch7 s75–s82.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s75–s82.
     """
     raise NotImplementedError("TODO S4: replay")
 

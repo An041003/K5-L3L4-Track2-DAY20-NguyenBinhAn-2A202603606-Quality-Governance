@@ -18,7 +18,7 @@ def erasure_plan(assets, source, *, effective_date):
     Xét legal hold, thiếu owner và chu trình lineage.
     Một nguồn và 2 dẫn xuất đủ điều kiện có thể sinh 3 mục kế hoạch.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch7 s73 và s75–s77.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s73 và s75–s77.
     """
     raise NotImplementedError("TODO S8: erasure_plan")
 

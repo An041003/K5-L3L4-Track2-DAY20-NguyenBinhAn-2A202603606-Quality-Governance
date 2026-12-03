@@ -29,7 +29,7 @@ def build_run_event(context: RunContext, event_type: str, inputs: list[DatasetRe
     Helper: dataset(ref) hoặc dataset(ref, column_lineage_facet(ref, column_edges)) và
     to_wire(context, event_type, inputs, outputs). dataset tự thêm facet version khi ref.version có giá trị.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch5 s45–s58, Ch7 s75–s77 và s96.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch5 s45–s58, Ch7 s75–s77 và s96.
     """
     if event_type not in {"START", "COMPLETE", "FAIL"}:
         raise ValueError("Loại sự kiện lineage chưa được hỗ trợ")
@@ -48,6 +48,6 @@ def trace_impact(events: list[dict], origin: ColumnRef, run_ids: set[str],
     Bỏ run thiếu terminal thành công. Đồ thị có thể lặp cạnh hoặc có chu trình.
     Quan sát 2 trong 3 cạnh kỳ vọng cho độ phủ 2/3. Đường phụ thuộc cạnh thiếu chỉ có thể là POSSIBLE_IMPACT.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch5 s45–s58, Ch7 s75–s77 và s96.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch5 s45–s58, Ch7 s75–s77 và s96.
     """
     raise NotImplementedError("TODO CP4: trace_impact")

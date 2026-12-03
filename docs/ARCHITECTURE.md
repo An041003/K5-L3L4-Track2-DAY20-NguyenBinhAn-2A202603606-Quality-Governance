@@ -1,6 +1,6 @@
 # Kiến trúc công bố
 
-![Luồng dữ liệu và checkpoint](../assets/lab-map.svg)
+![Luồng dữ liệu và checkpoint](assets/lab-map.svg)
 
 1. Bronze tiếp nhận envelope CDC. Bản sai cấu trúc đi vào bảng cách ly (quarantine) với `rule_id`, `run_id`, `batch_id`, `ingest_id`, `code` và `raw_ref`.
 2. Silver kiểm xung đột theo khóa nguồn, xử lý replay và chọn phiên bản theo luật Day 19. Phép đo CP1 lấy scope theo từng rule và đối chứng với ledger hoặc snapshot khi cần.

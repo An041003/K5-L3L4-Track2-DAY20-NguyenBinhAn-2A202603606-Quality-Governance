@@ -31,7 +31,7 @@ Mô phỏng laptop offline chạy trong container với 2 CPU, 512 MiB, không m
 | PII | Precision = TP/(TP+FP), recall = TP/(TP+FN), với TP yêu cầu đúng loại và cả hai offset. Cả hai từ 0,95 để đủ điểm span. | Corpus 120 câu có 78 TP, 0 FP, 0 FN. Hai chỉ số đạt 1,00. |
 | Agent | 0 giá trị thô thoát ra và 0 lượt SQL khi deny. Một dòng audit mỗi request. | 2 allow, 6 deny, 8 audit và 0 SQL trên các ca deny. |
 
-Tập số tích hợp đầy đủ có trong [giá trị đối chiếu công khai](data/expected/public.json). Dùng kết quả tự sinh trong báo cáo.
+Tập số tích hợp đầy đủ có trong [giá trị đối chiếu công khai](../data/expected/public.json). Dùng kết quả tự sinh trong báo cáo.
 
 ## Bộ scale
 

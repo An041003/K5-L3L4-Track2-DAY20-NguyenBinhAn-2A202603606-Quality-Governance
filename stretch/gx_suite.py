@@ -7,6 +7,6 @@ def check(rows):
     Xét cả số tiền sai kiểu và khóa ghép.
     Hai hàng trùng một khóa tạo 1 nhóm lỗi.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch3 s20–s31.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch3 s20–s31.
     """
     raise NotImplementedError("TODO S1: check")

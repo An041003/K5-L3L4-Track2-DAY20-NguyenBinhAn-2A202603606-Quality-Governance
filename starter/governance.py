@@ -19,7 +19,7 @@ def detect_pii(value: str | None) -> PiiType | None:
     Giá trị trống và mã đơn lẫn trong chuỗi được loại. Xét mã tỉnh cho CCCD.
     Số di động có 9 chữ số sau +84 có thể khớp PHONE, còn hotline 1900 6868 thì không.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch7 s67–s82 và s97.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s67–s82 và s97.
     """
     raise NotImplementedError("TODO CP5: detect_pii")
 
@@ -30,7 +30,7 @@ def find_pii_spans(text: str) -> list[PiiSpan]:
     Văn bản rỗng cho danh sách rỗng. Bỏ match nằm giữa mã nghiệp vụ và tránh span chồng lấp.
     Chuỗi `Mã 240000` có 0 span. Chuỗi chứa một email độc lập có 1 span.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch7 s67–s82 và s97.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s67–s82 và s97.
     """
     raise NotImplementedError("TODO CP5: find_pii_spans")
 
@@ -43,7 +43,7 @@ def classify_columns(samples: dict[str, list[str | None]],
     ngược lại là internal. Khi không có mẫu sử dụng được, mặc định restricted.
     4/5 giá trị khớp ở ngưỡng 0,8 cho nhãn restricted.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch7 s67–s82 và s97.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s67–s82 và s97.
     """
     raise NotImplementedError("TODO CP5: classify_columns")
 
@@ -54,7 +54,7 @@ def decide(principal: Principal | None, request: AccessRequest) -> Decision:
     Thiếu principal, sai danh tính hoặc thiếu vùng bị từ chối. Xét đúng thứ tự lý do.
     Ma trận 8 request fixture có 2 allow và 6 deny, trong đó agent NORTH yêu cầu SOUTH bị từ chối.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch7 s67–s82 và s97.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s67–s82 và s97.
     """
     raise NotImplementedError("TODO CP5: decide")
 
@@ -67,6 +67,6 @@ def read_orders(con: GatewayConnection, decision: Decision) -> list[dict]:
     và cursor.fetchall() cho các hàng.
     Trong fixture, một allow NORTH trả 1 hàng 240.000 VND, một deny thực hiện 0 truy vấn.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch7 s67–s82 và s97.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch7 s67–s82 và s97.
     """
     raise NotImplementedError("TODO CP5: read_orders")

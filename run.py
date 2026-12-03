@@ -253,7 +253,7 @@ def main():
                 target = root / "submission" / f"{name}.md"
                 target.parent.mkdir(exist_ok=True)
                 if not target.exists():
-                    shutil.copyfile(root / f"{name}_TEMPLATE.md", target)
+                    shutil.copyfile(root / "docs/templates" / f"{name}_TEMPLATE.md", target)
             return 0
         if command == "clean":
             for rel in (".work", "runs", ".cache", ".pytest_cache"):

@@ -16,7 +16,7 @@ def validate_envelope(raw: object) -> str | None:
     Ba kiểm tra đầu đã cấp sẵn. Boolean là sai kiểu đối với source_seq.
     Envelope O-1042 có source_seq 42 hợp lệ. Thay 42 bằng true cho BAD_SOURCE_SEQ.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch4 s32–s44.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch4 s32–s44.
     """
     if not isinstance(raw, dict) or raw.get("op") not in ("c", "u"):
         return "BAD_OP"
@@ -36,7 +36,7 @@ def deduplicate(events: list[Event]) -> DedupResult:
     Nhóm cùng khóa nhưng khác payload bị cách ly toàn bộ. Đại diện replay là lần nhận nhỏ nhất theo (ingest_ts, ingest_id), tức khi trùng thời gian nhận thì chọn ingest_id nhỏ hơn (tie-break).
     Hai lần nhận O-1042/42 cùng payload giữ một hàng 240.000 VND.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch4 s32–s44.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch4 s32–s44.
     """
     raise NotImplementedError("TODO CP2: deduplicate")
 
@@ -50,6 +50,6 @@ def reconcile(con: DuckDBPyConnection, candidate_id: str, cutoff: datetime) -> G
     Cổng trước chặn, Silver rỗng, cutoff lệch hoặc nhóm thiếu, dư hay lệch đều giữ Gold.
     O-1042 có 240.000 VND ở Silver và 480.000 VND ở ứng viên nên HOLD.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch4 s32–s44.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch4 s32–s44.
     """
     raise NotImplementedError("TODO CP2: reconcile")

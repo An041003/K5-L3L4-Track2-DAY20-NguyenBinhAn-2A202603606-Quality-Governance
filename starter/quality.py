@@ -7,7 +7,7 @@ def summarize_rule(rule: RuleSpec, eligible_count: int, bad_ids: list[str]) -> R
     Mẫu số 0 cho NO_DATA và tỷ lệ None. Báo lỗi nếu số ID lỗi phân biệt vượt mẫu số.
     Q01 có 2/3 đơn vị lỗi, tỷ lệ đạt là 1/3. Q06 có 1/20 đơn vị lỗi vẫn đạt 0,95.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch2 s9–s19 và Ch3 s20–s31.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch2 s9–s19 và Ch3 s20–s31.
     """
     raise NotImplementedError("TODO CP1: summarize_rule")
 
@@ -18,6 +18,6 @@ def decide_action(results: list[RuleResult]) -> BatchAction:
     Danh sách rỗng trả PASS.
     Một kết quả WARN và một kết quả QUARANTINE cho action QUARANTINE.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch2 s9–s19 và Ch3 s20–s31.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch2 s9–s19 và Ch3 s20–s31.
     """
     raise NotImplementedError("TODO CP1: decide_action")

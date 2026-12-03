@@ -23,7 +23,7 @@ def run(out):
     Báo lỗi rõ nếu thiếu CLI. Ghi kết quả CLI kể cả khi phát hiện breaking.
     Ghi 3 ca đối chiếu cho 1 minor và 2 major.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch4 s38–s44.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch4 s38–s44.
     """
     raise NotImplementedError("TODO S2: run")
 

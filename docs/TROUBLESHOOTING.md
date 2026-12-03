@@ -2,10 +2,10 @@
 
 | Triệu chứng | Kiểm tra và xử lý |
 |---|---|
-| Sai Python hoặc sai phiên bản uv | Xác nhận `python --version`, `uv --version` và đang đứng ở repo lab. Kích hoạt đúng venv hoặc dùng đường pip ở [SETUP](../SETUP.md). |
-| Thiếu pytest sau khi cài pip | Lock runtime không kèm nhóm dev. Cài hai gói test ghim như trong [SETUP](../SETUP.md). |
+| Sai Python hoặc sai phiên bản uv | Xác nhận `python --version`, `uv --version` và đang đứng ở repo lab. Kích hoạt đúng venv hoặc dùng đường pip ở [SETUP](SETUP.md). |
+| Thiếu pytest sau khi cài pip | Lock runtime không kèm nhóm dev. Cài hai gói test ghim như trong [SETUP](SETUP.md). |
 | Hash dữ liệu hoặc frozen lệch | Xác định đường dẫn CLI báo. Khôi phục bản phát hành của tệp cấp sẵn, giữ mã ở allowlist. |
-| `NotImplementedError: TODO CPn` | Mở hàm hoặc tệp được nêu rồi đọc checkpoint và [gợi ý](../PSEUDOCODE.md). Với SQL, bỏ marker TODO sau khi thay truy vấn mẫu. |
+| `NotImplementedError: TODO CPn` | Mở hàm hoặc tệp được nêu rồi đọc checkpoint và [gợi ý](PSEUDOCODE.md). Với SQL, bỏ marker TODO sau khi thay truy vấn mẫu. |
 | Q01 hoặc Q02 thiếu hàng lỗi | Kiểm khóa JOIN và hành vi khi đối chứng không có hàng. Đếm theo `unit_id` của scope. |
 | `run --case hold` trả 2 | Mở `gate.json` và xác nhận giữ `gold-prev`. Mã 2 biểu thị `HOLD` trong lệnh này. |
 | JUnit có hai failure | Kiểm lại reason trong `summary.json`. Hai ca BLOCK có chủ đích. `ci-matrix` vẫn cần trả 0. |

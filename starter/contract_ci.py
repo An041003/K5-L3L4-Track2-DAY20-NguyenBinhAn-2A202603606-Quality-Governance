@@ -14,7 +14,7 @@ def classify_changes(base: Contract, proposed: Contract) -> list[Change]:
     classification là BREAKING hoặc COMPATIBLE theo docs/CONTRACT_RULES.md.
     Phần cột mất và cột thêm đã cấp sẵn. Cần bổ sung cột chung và khóa chính.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch4 s32–s44, Ch6 s59–s66 và s95.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch4 s32–s44, Ch6 s59–s66 và s95.
     """
     old, new = contract_columns(base), contract_columns(proposed)
     changes = []
@@ -34,7 +34,7 @@ def required_bump(changes: list[Change]) -> Literal["major", "minor", "patch"]:
     Danh sách rỗng có mức tối thiểu patch.
     Thêm 1 cột optional và sửa 1 mô tả yêu cầu minor, ví dụ 1.4.0 lên 1.5.0.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch4 s32–s44, Ch6 s59–s66 và s95.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch4 s32–s44, Ch6 s59–s66 và s95.
     """
     raise NotImplementedError("TODO CP3: required_bump")
 
@@ -52,7 +52,7 @@ def contract_gate(base: Contract, proposed: Contract, migration: Migration | Non
     Kiểm hình dạng và phiên bản trước khi kiểm phê duyệt, migration và fixture. Fixture rỗng không xác nhận migration.
     Đổi cột ở 1.5.0 bị BLOCK. Candidate 2.0.0 cần đủ phê duyệt khớp digest và fixture đạt.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và Ch4 s32–s44, Ch6 s59–s66 và s95.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và Ch4 s32–s44, Ch6 s59–s66 và s95.
     """
     if (not valid_contract(base) or not valid_contract(proposed)
             or base.document["id"] != proposed.document["id"]):

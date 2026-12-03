@@ -1,6 +1,6 @@
 # Hướng dẫn thực hành
 
-Chạy lệnh từ thư mục có `run.py` trong môi trường đã kích hoạt. Mỗi `check CPn` dùng fixture riêng. Tệp bằng chứng chính thức được tổng hợp ở CP6. Xem [mốc và điều kiện đạt](CHECKPOINTS.md) để chốt từng phần.
+Chạy lệnh từ thư mục có `run.py` trong môi trường đã kích hoạt. Mỗi `check CPn` dùng fixture riêng. Tệp bằng chứng chính thức được tổng hợp ở CP6. Xem [mốc và điều kiện đạt](../CHECKPOINTS.md) để chốt từng phần.
 
 ## Khác biệt giữa slide và lab
 
@@ -13,7 +13,7 @@ Slide trình bày khái niệm và ví dụ rút gọn. Khi hai bên khác nhau,
 | s15 | Validity là `amount_vnd < 0` | Q04 kiểm thêm kiểu nguyên, NULL và miền `status` |
 | s21 | Sự kiện đến muộn quá 1 % thì cảnh báo | Q06 đạt khi ít nhất 95 % đúng hạn; sự kiện muộn được ghi riêng ở `late_receipt_notice` |
 | s72 | Package `orders.authz`, input phẳng `input.role`, `input.view_region` | Package `orders_authz`, input `{principal, request}` |
-| s94–s98 | Presidio, OPA, Marquez, `datacontract`, Qwen3 là đường thực hành; kế hoạch 60/60/45/45 phút; nộp ảnh đồ thị | Core dùng regex, PDP Python, RunEvent JSONL và `contract_gate`; OPA là S3, Marquez là S4, `datacontract` là S2, bản nháp bằng LLM là S5 (mock hoặc API); nộp `graph.mmd` và `impact.json`; thời lượng theo [CHECKPOINTS](CHECKPOINTS.md) |
+| s94–s98 | Presidio, OPA, Marquez, `datacontract`, Qwen3 là đường thực hành; kế hoạch 60/60/45/45 phút; nộp ảnh đồ thị | Core dùng regex, PDP Python, RunEvent JSONL và `contract_gate`; OPA là S3, Marquez là S4, `datacontract` là S2, bản nháp bằng LLM là S5 (mock hoặc API); nộp `graph.mmd` và `impact.json`; thời lượng theo [CHECKPOINTS](../CHECKPOINTS.md) |
 
 ## CP0 · Quan sát baseline
 
@@ -32,7 +32,7 @@ Preflight in `OK`. Baseline có `gold_O1042_vnd = 480000` và mô tả rủi ro 
 2. Thay placeholder trong `starter/sql/quality.sql` bằng các truy vấn một cột `unit_id`. Giữ các tiêu đề Q01–Q06. Bỏ marker TODO khi đã cài rule tương ứng.
 3. Hoàn thiện `summarize_rule` và `decide_action` trong `starter/quality.py`. Chạy `python run.py check CP1`.
 
-Ca sạch có sáu PASS. Ca chẩn đoán có tỷ số lỗi 2/3, 2/3, 2/3, 3/4, 1/2 và 1/20 theo thứ tự. Mốc 300 s đạt, 301 s lỗi và độ trễ âm (nhận trước khi phát sinh) cũng lỗi. Bảng điều kiện của từng rule ở [CONTRACTS](docs/CONTRACTS.md#quy-tắc-q01q06). Mẫu số 0 có outcome `NO_DATA`. Phép đối chứng giữ được cả lỗi thiếu bản ghi ở phía tham chiếu. Nhờ vậy, một số tiền đúng kiểu nhưng khác ledger vẫn ngăn được công bố sai. Đọc Ch2 s9–s19 và Ch3 s20–s31, rồi tra phần CP1 trong [PSEUDOCODE](PSEUDOCODE.md#cp1--chất-lượng).
+Ca sạch có sáu PASS. Ca chẩn đoán có tỷ số lỗi 2/3, 2/3, 2/3, 3/4, 1/2 và 1/20 theo thứ tự. Mốc 300 s đạt, 301 s lỗi và độ trễ âm (nhận trước khi phát sinh) cũng lỗi. Bảng điều kiện của từng rule ở [CONTRACTS](CONTRACTS.md#quy-tắc-q01q06). Mẫu số 0 có outcome `NO_DATA`. Phép đối chứng giữ được cả lỗi thiếu bản ghi ở phía tham chiếu. Nhờ vậy, một số tiền đúng kiểu nhưng khác ledger vẫn ngăn được công bố sai. Đọc Ch2 s9–s19 và Ch3 s20–s31, rồi tra phần CP1 trong [PSEUDOCODE](PSEUDOCODE.md#cp1--chất-lượng).
 
 ## CP2 · Giữ hoặc công bố Gold
 
@@ -58,7 +58,7 @@ python run.py check CP3
 python run.py ci-matrix --out .work/ci
 ```
 
-Ma trận trả 0 khi kết quả khớp. Minor đổi tên bị `BREAKING_REQUIRES_MAJOR`, major thiếu duyệt bị `MISSING_CONSUMER_APPROVAL` và major đã duyệt đạt `MIGRATION_VERIFIED`. JUnit có ba testcase và hai failure theo thiết kế. Kiểm SHA-256 của đúng candidate để một phê duyệt cũ không hợp thức hóa bản sửa sau đó. Kiểm fixture sau khi các điều kiện trước đã qua để xác nhận consumer chạy được với schema mới. Đọc Ch4 s32–s44, Ch6 s59–s66 và B-M1 s95. [Quy tắc hợp đồng](docs/CONTRACT_RULES.md)
+Ma trận trả 0 khi kết quả khớp. Minor đổi tên bị `BREAKING_REQUIRES_MAJOR`, major thiếu duyệt bị `MISSING_CONSUMER_APPROVAL` và major đã duyệt đạt `MIGRATION_VERIFIED`. JUnit có ba testcase và hai failure theo thiết kế. Kiểm SHA-256 của đúng candidate để một phê duyệt cũ không hợp thức hóa bản sửa sau đó. Kiểm fixture sau khi các điều kiện trước đã qua để xác nhận consumer chạy được với schema mới. Đọc Ch4 s32–s44, Ch6 s59–s66 và B-M1 s95. [Quy tắc hợp đồng](CONTRACT_RULES.md)
 
 ## CP4 · Truy tác động cấp cột
 
@@ -66,7 +66,7 @@ Ma trận trả 0 khi kết quả khớp. Minor đổi tên bị `BREAKING_REQUI
 2. Dựng đồ thị của batch, tính độ phủ và phân biệt đường quan sát với đường cần cạnh đăng ký. Chạy `python run.py check CP4`.
 3. Sau khi chạy `all` ở CP6, mở các thư mục `results/lineage/deck/`, `full/` và `hold/` để đọc sự kiện, đồ thị và tác động.
 
-Ca deck có 6 event, độ phủ 2/3 và `POSSIBLE_IMPACT` từ nguồn tới view. Ca full có 8 event, độ phủ 3/3 và `CONFIRMED_IMPACT`. Run giữ Gold ghi `FAIL` không có output Gold. Bỏ cạnh từ run thất bại giúp tránh điều tra một đầu ra chưa được tạo, còn báo độ phủ giúp tránh kết luận quá chắc khi thiếu sự kiện. Đọc Ch5 s45–s58, nhất là s53, Ch7 s75–s82 và B-M1 s96. [Định dạng lineage](docs/LINEAGE.md)
+Ca deck có 6 event, độ phủ 2/3 và `POSSIBLE_IMPACT` từ nguồn tới view. Ca full có 8 event, độ phủ 3/3 và `CONFIRMED_IMPACT`. Run giữ Gold ghi `FAIL` không có output Gold. Bỏ cạnh từ run thất bại giúp tránh điều tra một đầu ra chưa được tạo, còn báo độ phủ giúp tránh kết luận quá chắc khi thiếu sự kiện. Đọc Ch5 s45–s58, nhất là s53, Ch7 s75–s82 và B-M1 s96. [Định dạng lineage](LINEAGE.md)
 
 ## CP5 · Quyền đọc và dữ liệu định danh
 
@@ -74,7 +74,7 @@ Ca deck có 6 event, độ phủ 2/3 và `POSSIBLE_IMPACT` từ nguồn tới vi
 2. Hoàn thiện view `starter/sql/orders_agent.sql`. Harness đưa ghi chú đã xử lý span vào view. Bộ đọc chỉ lấy projection công khai cho agent và ràng buộc vùng từ Decision.
 3. Hoàn thiện PDP và PEP, rồi chạy `python run.py check CP5`. Ở CP6 đọc `results/pii.json`, `results/access.json` và `results/audit.jsonl`.
 
-Kỳ vọng 2 allow, 6 deny, đúng 8 dòng audit và 0 truy vấn khi deny. Precision và recall đều cần đạt 0,95 để đủ điểm span. Ba lớp bảo vệ có vai trò khác nhau. View chỉ chọn các cột được phép, nên số điện thoại và CCCD trong cột riêng không ra ngoài. Phần thay span xử lý PII nằm trong ghi chú tự do. PEP lọc theo vùng của principal, không theo vùng request tự khai. Đọc Ch7 s67–s82, nhất là s72–s73, và B-M1 s97. [Ranh giới chính sách](docs/POLICY.md)
+Kỳ vọng 2 allow, 6 deny, đúng 8 dòng audit và 0 truy vấn khi deny. Precision và recall đều cần đạt 0,95 để đủ điểm span. Ba lớp bảo vệ có vai trò khác nhau. View chỉ chọn các cột được phép, nên số điện thoại và CCCD trong cột riêng không ra ngoài. Phần thay span xử lý PII nằm trong ghi chú tự do. PEP lọc theo vùng của principal, không theo vùng request tự khai. Đọc Ch7 s67–s82, nhất là s72–s73, và B-M1 s97. [Ranh giới chính sách](POLICY.md)
 
 ## CP6 · Tái tạo bằng chứng
 
@@ -85,4 +85,4 @@ python evaluate.py
 python run.py init-report
 ```
 
-Điền hai tệp trong `submission/`, dẫn đúng ID và tệp kết quả vừa sinh. Chạy `python run.py submit-check`. Khi đạt, CLI in `SẴN SÀNG NỘP (không phải điểm chính thức)`. Giữ commit tái tạo được để người chấm phân biệt bằng chứng của build hiện tại với kết quả cũ. Đọc B-M1 s94–s98 và [quy trình nộp](SUBMISSION.md).
+Điền hai tệp trong `submission/`, dẫn đúng ID và tệp kết quả vừa sinh. Chạy `python run.py submit-check`. Khi đạt, CLI in `SẴN SÀNG NỘP (không phải điểm chính thức)`. Giữ commit tái tạo được để người chấm phân biệt bằng chứng của build hiện tại với kết quả cũ. Đọc B-M1 s94–s98 và [quy trình nộp](../SUBMISSION.md).

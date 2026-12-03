@@ -12,6 +12,6 @@ def review(document: dict, orders: Contract, customers: Contract) -> list[str]:
     So cả thuộc tính thiếu và miền enum thiếu giá trị.
     Bản nháp mock có 4 sai lệch, trong đó enum status thiếu 1 giá trị.
 
-    Khi bị kẹt, xem PSEUDOCODE.md và B-M1 s97.
+    Khi bị kẹt, xem docs/PSEUDOCODE.md và B-M1 s97.
     """
     raise NotImplementedError("TODO S5: review")

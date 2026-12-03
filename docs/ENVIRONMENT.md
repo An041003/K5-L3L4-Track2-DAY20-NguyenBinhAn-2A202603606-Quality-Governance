@@ -38,7 +38,7 @@ Có thể sao chép `.env.example` thành `.env` cục bộ. Biến shell ưu ti
 | 29202 | +2 | Admin và healthcheck Marquez |
 | 29203 | +3 | Web Marquez |
 
-Marquez chỉ bind `127.0.0.1`. Trên máy dùng chung dải tương ứng là 29400–29403. Xem cách đổi cổng và dọn project trong [STRETCH](docs/STRETCH.md).
+Marquez chỉ bind `127.0.0.1`. Trên máy dùng chung dải tương ứng là 29400–29403. Xem cách đổi cổng và dọn project trong [STRETCH](STRETCH.md).
 
 ## Chi phí S5
 

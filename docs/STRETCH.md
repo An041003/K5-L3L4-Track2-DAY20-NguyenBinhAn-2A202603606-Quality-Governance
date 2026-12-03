@@ -85,7 +85,7 @@ Giá trị SHA-256 của `opa_linux_amd64_static` v1.23.0 đã đối chiếu v�
 
 ## S5 · Mock và rà soát
 
-Giữ `LLM_MODE=mock` khi chạy phép kiểm. `run` gọi `review`, ghi bản nháp và kết quả. Bốn mã sai lệch là `PHONE_CLASSIFICATION`, `AMOUNT_REQUIRED`, `STATUS_ENUM`, `PRIMARY_KEY`. Tách bản nháp khỏi hợp đồng hiện hành. Đối chiếu phân loại, thuộc tính required, enum và khóa chính. Mock đã ghi một lượt 0 USD. Live là tùy chọn và có giới hạn 10 lượt, trần 0,05 USD mỗi phiên. Đầu ra của mô hình thật không ổn định: prompt cần mô tả cấu trúc ODCS mong đợi, và bản nháp không đọc được thành YAML hoặc sai cấu trúc phải được ghi nhận là một vấn đề (bản tham chiếu dùng mã `INVALID_DRAFT`) thay vì làm chương trình dừng. [Môi trường và giá](../ENVIRONMENT.md)
+Giữ `LLM_MODE=mock` khi chạy phép kiểm. `run` gọi `review`, ghi bản nháp và kết quả. Bốn mã sai lệch là `PHONE_CLASSIFICATION`, `AMOUNT_REQUIRED`, `STATUS_ENUM`, `PRIMARY_KEY`. Tách bản nháp khỏi hợp đồng hiện hành. Đối chiếu phân loại, thuộc tính required, enum và khóa chính. Mock đã ghi một lượt 0 USD. Live là tùy chọn và có giới hạn 10 lượt, trần 0,05 USD mỗi phiên. Đầu ra của mô hình thật không ổn định: prompt cần mô tả cấu trúc ODCS mong đợi, và bản nháp không đọc được thành YAML hoặc sai cấu trúc phải được ghi nhận là một vấn đề (bản tham chiếu dùng mã `INVALID_DRAFT`) thay vì làm chương trình dừng. [Môi trường và giá](ENVIRONMENT.md)
 
 ## S11–S14 · Chạy với công cụ thật
 
