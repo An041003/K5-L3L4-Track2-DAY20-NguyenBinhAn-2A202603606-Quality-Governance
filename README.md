@@ -18,7 +18,7 @@ Bài cá nhân, khoảng 210 phút core theo kế hoạch (chưa đo bằng pilo
 | R5 | PII giá trị (2), span theo bậc (3), nhãn (1), PDP (4), lọc vùng (2), che dữ liệu (2), 0 SQL khi deny (1), audit (2). Trần R5 là 5 khi lộ PII thô hoặc đọc được bảng gốc. | 17 | D | `contracts/customers.odcs.yaml`, `results/{pii.json,access.json,audit.jsonl}`, CP5 |
 | R6 | Tái tạo kết quả từ clone sạch, manifest frozen khớp, bản nộp sạch tệp cục bộ. | 3 | D | Lượt chạy lại `python run.py all` và `FROZEN.sha256` |
 | R7 | Báo cáo 5 câu × 3 điểm. | 15 | J | `submission/REPORT.md` |
-| Bonus | S1–S10 theo phần mở rộng. | +10 tối đa | D | [Bằng chứng stretch](docs/STRETCH.md) |
+| Bonus | S1–S14 theo phần mở rộng. | +10 tối đa | D | [Bằng chứng stretch](docs/STRETCH.md) |
 <!-- rubric:end -->
 
 `final = min(100, core + bonus)` với `core = D + J`, sàn 0. Điều kiện áp trần nêu trong [quy định](RULES.md).
@@ -34,7 +34,7 @@ Bài cá nhân, khoảng 210 phút core theo kế hoạch (chưa đo bằng pilo
 ## Đọc theo thứ tự
 
 1. [SETUP](SETUP.md) và [ENVIRONMENT](ENVIRONMENT.md).
-2. [GUIDE](GUIDE.md) và [CHECKPOINTS](CHECKPOINTS.md) trong lúc thực hành. Mở [CONTRACTS](docs/CONTRACTS.md) và [PSEUDOCODE](PSEUDOCODE.md) khi cần tra.
+2. [GUIDE](GUIDE.md) và [CHECKPOINTS](CHECKPOINTS.md) trong lúc thực hành. Mở [CONTRACTS](docs/CONTRACTS.md) và [PSEUDOCODE](PSEUDOCODE.md) khi cần tra. [ECOSYSTEM](docs/ECOSYSTEM.md) nối các phần của lab với Airflow, MLflow, Prometheus và catalog dữ liệu.
 3. [RUBRIC](RUBRIC.md), [RULES](RULES.md) và [SUBMISSION](SUBMISSION.md) trước khi chốt bài.
 
 ## Chuẩn bị trước buổi học

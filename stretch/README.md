@@ -12,3 +12,11 @@ Các điểm vào dưới đây là TODO chưa cài. Cách kiểm và tính đi�
 | S6 | `volume.volume_check` | Cảnh báo nếu tỷ lệ volume dưới 0,75 |
 | S7 | `training_gate.check_training` | ID feature đến sau giờ dự báo và đơn trùng split |
 | S8 | `python stretch/erasure.py` | Kế hoạch xoá theo tài sản dẫn xuất |
+| S9 | `unit_drift.classify_unit_change`, `unit_drift.unit_drift_check` | Đổi đơn vị major và tỷ lệ trung vị |
+| S10 | `escalation.validate_raci`, `escalation.escalation_decision` | Một A, người quyết định và hạn phản hồi |
+| S11 | `orchestrated_lineage.dag_run_events`, `derive_task_graph` | Sự kiện DAG/task có ParentRunFacet và đồ thị task |
+| S12 | `training_lineage.training_run_record`, `training_event`, `log_to_mlflow` | Tag `lineage.*`, dataset input và facet `mlflow` |
+| S13 | `quality_metrics.render_metrics`, `push_metrics` | Text exposition Prometheus, tùy chọn Pushgateway |
+| S14 | `retention.contract_retention_days`, `retention_plan`, `dsar_deadlines` | Kế hoạch retention và hạn DSAR |
+
+`ol_facets.py` là helper có sẵn để kiểm facet parent và jobType theo schema đã vendor.

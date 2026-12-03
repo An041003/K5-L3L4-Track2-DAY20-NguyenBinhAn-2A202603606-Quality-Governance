@@ -52,12 +52,16 @@ Vẽ vòng đời của một job trước khi dựng event. Một output thành
 
 Tách nhận dạng toàn giá trị khỏi tìm span trong câu. Bảng định dạng ở [POLICY](docs/POLICY.md#định-dạng-dữ-liệu-định-danh). Với span, dùng lookbehind `(?<!...)` và lookahead `(?!...)` quanh mẫu, gộp ba mẫu bằng named group và `re.finditer` để không chồng lấp. Tự thử mã nghiệp vụ, hotline và số tiền trước khi đo precision và recall. So offset cuối loại trừ với fixture. Đặt nhãn từ ý nghĩa cột và kết quả lấy mẫu. Với PDP, viết ca từ chối cho từng lý do rồi thêm ca cho phép. Với PEP, theo dõi số lần gọi ở nhánh deny. Chỉ lấy projection cần thiết và bind vùng được cấp trong Decision.
 
-## S1–S10 · Stretch
+## S1–S14 · Stretch
 
 - S1 và S2 cần hai kết quả độc lập để so parity. Bắt đầu từ fixture nhỏ, rồi đối chiếu trường hợp công cụ bên ngoài chỉ xác nhận được một phần điều kiện.
 - S3 thử cùng một input trên PDP Python và Rego. S4 xác thực file RunEvent trước khi POST và so run ID ở API với JSONL.
 - S5 tách bước sinh bản nháp khỏi bước so schema. Giữ bản nháp và kết quả rà soát để kiểm lại.
 - S6 so các cửa sổ có baseline tương đương. S7 so mốc UTC và đếm tập split của mỗi đơn. S8 duyệt dẫn xuất với tập đã thăm, rồi xét owner và legal hold của từng tài sản.
 - S9 đọc `unit` từ `customProperties`, so theo tên cột, rồi so trung vị quan sát với trung vị nền. S10 đếm vai trò A trước, tra hàng escalation theo severity, cộng phút phản hồi vào mốc UTC và giao tập cột sự cố với cột của từng consumer.
+- S11 tính runId DAG trước, dựng một facet parent dùng chung cho mọi task rồi phát sự kiện theo thứ tự; dừng ở task lỗi. Khi suy đồ thị, chỉ lấy task COMPLETE cùng một parent runId và giao tập output của task trước với input của task sau.
+- S12 kiểm quyết định cổng trước mọi thứ khác. Mọi tag MLflow là chuỗi; digest cắt 16 ký tự vì cột digest của MLflow ngắn. Facet tùy biến cần `_producer` và `_schemaURL` riêng.
+- S13 dựng danh sách họ metric, mỗi họ một cặp HELP/TYPE rồi các mẫu đã sắp. Viết hàm thoát nhãn riêng và thử với giá trị có dấu nháy.
+- S14 đổi đơn vị sang ngày qua bảng tra, ném lỗi với đơn vị lạ. Với hồ sơ vi phạm, so hạn với mốc tròn 5 năm sau ngày khắc phục. Đếm ngày làm việc bằng vòng lặp từng ngày, bỏ thứ Bảy, Chủ nhật và ngày nghỉ.
 
 [Xem lệnh và đầu ra stretch](docs/STRETCH.md)

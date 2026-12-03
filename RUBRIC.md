@@ -12,7 +12,7 @@
 | R5 | PII giá trị (2), span theo bậc (3), nhãn (1), PDP (4), lọc vùng (2), che dữ liệu (2), 0 SQL khi deny (1), audit (2). Trần R5 là 5 khi lộ PII thô hoặc đọc được bảng gốc. | 17 | D | `contracts/customers.odcs.yaml`, `results/{pii.json,access.json,audit.jsonl}`, CP5 |
 | R6 | Tái tạo kết quả từ clone sạch, manifest frozen khớp, bản nộp sạch tệp cục bộ. | 3 | D | Lượt chạy lại `python run.py all` và `FROZEN.sha256` |
 | R7 | Báo cáo 5 câu × 3 điểm. | 15 | J | `submission/REPORT.md` |
-| Bonus | S1–S10 theo phần mở rộng. | +10 tối đa | D | [Bằng chứng stretch](docs/STRETCH.md) |
+| Bonus | S1–S14 theo phần mở rộng. | +10 tối đa | D | [Bằng chứng stretch](docs/STRETCH.md) |
 <!-- rubric:end -->
 
 `final = min(100, core + bonus)` với `core = D + J`, D tối đa 85, J tối đa 15, bonus tối đa 10 và sàn 0. Điểm D tính theo tỷ lệ assertion đạt. R5 cho nửa số điểm span khi cả precision lẫn recall từ 0,85 và cho đủ khi cả hai từ 0,95. Các [điều kiện áp trần](RULES.md#điều-kiện-áp-trần) được xét sau khi tính điểm.

@@ -10,6 +10,12 @@ dependencies = [
 
 [project.optional-dependencies]
 gx = ["great_expectations==1.25.0"]
+obs = [
+    "prometheus-client==0.26.0",
+    "mlflow-skinny==3.18.0",
+    "sqlalchemy==2.1.9",
+    "alembic==1.20.1",
+]
 
 [dependency-groups]
 dev = ["pytest==8.4.2", "pytest-timeout==2.4.0"]

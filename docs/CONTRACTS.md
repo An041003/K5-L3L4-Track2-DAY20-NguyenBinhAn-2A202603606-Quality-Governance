@@ -109,8 +109,12 @@ Các chuỗi dưới đây là một phần của giao diện; phép kiểm so �
 - `stretch/erasure.py`
 - `stretch/escalation.py`
 - `stretch/gx_suite.py`
+- `stretch/orchestrated_lineage.py`
+- `stretch/quality_metrics.py`
 - `stretch/replay_lineage.py`
+- `stretch/retention.py`
 - `stretch/training_gate.py`
+- `stretch/training_lineage.py`
 - `stretch/unit_drift.py`
 - `stretch/volume.py`
 

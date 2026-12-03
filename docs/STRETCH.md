@@ -1,8 +1,8 @@
-# Phần mở rộng S1–S10
+# Phần mở rộng S1–S14
 
 Chọn sau các checkpoint core. Điểm cộng tối đa 10. Các đầu vào dưới đây dùng fixture tổng hợp.
 
-Mọi phần mở rộng đều là TODO chưa cài: `stretch/gx_suite.py` (S1), `stretch/dcc_parity.py` (S2), `policy/orders_authz.rego` (S3), `stretch/replay_lineage.py` (S4), `stretch/draft_contract.py` và `stretch/draft_review.py` (S5), `stretch/volume.py` (S6), `stretch/training_gate.py` (S7), `stretch/erasure.py` (S8), `stretch/unit_drift.py` (S9), `stretch/escalation.py` (S10).
+Mọi phần mở rộng đều là TODO chưa cài: `stretch/gx_suite.py` (S1), `stretch/dcc_parity.py` (S2), `policy/orders_authz.rego` (S3), `stretch/replay_lineage.py` (S4), `stretch/draft_contract.py` và `stretch/draft_review.py` (S5), `stretch/volume.py` (S6), `stretch/training_gate.py` (S7), `stretch/erasure.py` (S8), `stretch/unit_drift.py` (S9), `stretch/escalation.py` (S10), `stretch/orchestrated_lineage.py` (S11), `stretch/training_lineage.py` (S12), `stretch/quality_metrics.py` (S13), `stretch/retention.py` (S14). `stretch/ol_facets.py` là helper có sẵn, không phải TODO.
 
 `evaluate.py` không tính điểm cộng. Giảng viên xác nhận bonus bằng cách chạy lại phép kiểm trong `tests/stretch/` và đối chiếu tệp bằng chứng; phép kiểm báo `skipped` không được tính. Định dạng giá trị trả về nằm trong docstring của từng hàm.
 
@@ -15,6 +15,7 @@ Mọi phần mở rộng đều là TODO chưa cài: `stretch/gx_suite.py` (S1),
 | S5 | `python -m pytest tests/stretch/test_s5_draft.py -q` |
 | S6–S8 | `python -m pytest tests/stretch/test_s6_s8.py -q` |
 | S9–S10 | `python -m pytest tests/stretch/test_s9_s10.py -q` |
+| S11–S14 | `python -m pytest tests/stretch/test_s11_s14.py -q` (phép kiểm MLflow của S12 cần extra `obs`) |
 
 | Mã | Điểm | Việc làm và điều kiện đạt | Kiểm và bằng chứng |
 |---|---:|---|---|
@@ -28,18 +29,22 @@ Mọi phần mở rộng đều là TODO chưa cài: `stretch/gx_suite.py` (S1),
 | S8 | +2 | Duyệt lineage để tìm tài sản chứa `customer_id`, phân loại `delete`, `retain_legal_hold` hoặc `escalate`, ghi mã lý do và audit. Ch7 s73, s75–s77. | `python stretch/erasure.py`. Nộp `results/stretch/erasure_plan.json`. |
 | S9 | +1 | Lệch đơn vị mà giữ kiểu (tình huống km → m của Track 5 Ngày 4). Đọc `unit` trong `customProperties` của ODCS, phân loại đổi đơn vị là major. Trên dữ liệu, so trung vị với nền; tỷ lệ ngoài [0,5; 2] thì `BLOCK`, rỗng thì `NO_DATA`. | Gọi `classify_unit_change` và `unit_drift_check` với `tests/fixtures/s9/contracts.json`. Kỳ vọng `ship_distance` km → m major và tỷ lệ 1000 `BLOCK`. |
 | S10 | +1 | Áp governance charter cho sự cố (Track 5 Ngày 2 và Ngày 5): kiểm RACI có đúng một A, chọn người quyết định và người duyệt ngoại lệ theo severity, tính hạn phản hồi, chọn consumer cần thông báo theo cột bị ảnh hưởng và liệt kê bằng chứng phải lưu. | Gọi `validate_raci` và `escalation_decision` với `tests/fixtures/s10/charter.json`. Dùng kết quả làm cơ chế cho câu R3 của REPORT. |
+| S11 | +2 | Lineage tới mức orchestrator (Track 5 / Module 6: Airflow). Phát RunEvent theo cách provider OpenLineage của Airflow 3 đặt tên: job DAG là `dag_id`, job task là `dag_id.task_id`, task mang `ParentRunFacet` 1-2-0 trỏ về lần chạy DAG (kèm `root`) và `JobTypeJobFacet` 2-0-4 (`BATCH`/`AIRFLOW`/`DAG` hoặc `TASK`). Task lỗi làm DAG `FAIL` và task sau không chạy. Suy ra đồ thị task từ dataset bàn giao. | Gọi `dag_run_events` và `derive_task_graph` với `tests/fixtures/s11/dag.json`. Kỳ vọng 10 sự kiện hợp lệ theo `validate_full`, 8 sự kiện khi `publish_gold` lỗi, và 3 cạnh. Mẫu DAG thật ở `infra/airflow/dags/n20_orders_daily.py`. |
+| S12 | +2 | Nối snapshot Gold đã PUBLISH với run huấn luyện MLflow 3 (Track 5 / Module 6: MLflow). Cổng chưa PUBLISH thì không cho huấn luyện. Ghi tag `lineage.*`, dataset input có digest, và phát RunEvent có facet tùy biến `mlflow` để đi ngược từ model về dữ liệu. | Gọi `training_run_record` và `training_event` với `tests/fixtures/s12/training.json`. Tùy chọn: `uv sync --locked --extra obs` rồi chạy phép kiểm round-trip với MLflow backend sqlite. |
+| S13 | +1 | Xuất kết quả chất lượng thành metric Prometheus (Track 5 / Module 6: Prometheus + Grafana). Viết text exposition 0.0.4 bằng tay, thoát nhãn đúng, không phát NaN, chỉ cập nhật mốc thành công khi batch PASS/WARN. Tùy chọn đẩy lên Pushgateway. | Gọi `render_metrics` với `tests/fixtures/s13/quality.json`. Tùy chọn: `docker compose --profile obs up -d` rồi `push_metrics(..., "http://127.0.0.1:29204")`. |
+| S14 | +2 | Retention và hạn xử lý yêu cầu của chủ thể dữ liệu (Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP). Đọc `slaProperties` retention của ODCS 3.2.0, lập kế hoạch keep/purge/legal hold, bắt lỗi chính sách (thiếu retention, hồ sơ vi phạm lưu dưới 5 năm), tính hạn phản hồi 02 ngày làm việc và hạn thực hiện 10/15/20 ngày. | Gọi `contract_retention_days`, `retention_plan` và `dsar_deadlines` với `tests/fixtures/s14/retention.json`. Căn cứ ở [LEGAL_NOTES](LEGAL_NOTES.md). |
 
 ## S2 · Cài CLI riêng
 
 ```sh
-uv tool run --python 3.12 --from 'datacontract-cli[duckdb]==1.2.11' datacontract --version
+uv tool run --python 3.12 --from 'datacontract-cli[duckdb]==1.2.12' datacontract --version
 ```
 
-Dùng định dạng file DuckDB tương thích `v1.4.0` cho adapter DCC. Lượt đối chiếu đã ghi `breaking` trả 1 và `ci` trả 0 ở cả ba ca. Phê duyệt từ registry vẫn là điều kiện của cổng core.
+Dùng định dạng file DuckDB tương thích `v1.4.0` cho adapter DCC. Lượt đối chiếu đã ghi `breaking` trả 1 và `ci` trả 0 ở cả ba ca. Ngày 03/12/2026 đã chạy lại với 1.2.12 (cần Python ≥ 3.10): `lint` hợp đồng orders hợp lệ, `breaking` trả 0 khi so với chính nó và 1 khi bỏ một cột. Phê duyệt từ registry vẫn là điều kiện của cổng core.
 
 ## S3 · Kiểm binary OPA
 
-Dùng OPA 1.4.2 Linux amd64 tĩnh. Tải `opa_linux_amd64_static` cùng tệp checksum từ bản phát hành, rồi chạy từ thư mục tải.
+Dùng OPA 1.23.0 Linux amd64 tĩnh. Tải `opa_linux_amd64_static` cùng tệp checksum từ bản phát hành, rồi chạy từ thư mục tải.
 
 ```sh
 sha256sum -c opa_linux_amd64_static.sha256
@@ -54,7 +59,7 @@ Chuyển về thư mục có `run.py` trong cùng shell, rồi chạy các phép
 python -m pytest tests/stretch/test_s3_opa_parity.py -q
 ```
 
-Giá trị SHA-256 đã xác minh là `2c0ccdbbe0b8e2a5d12d9c42d92f1f34f494ffb32d1f3c4ddc36101be637d66f`. Bản tải cho hệ điều hành khác dùng checksum tương ứng với chính artifact đó. [Phát hành OPA 1.4.2](https://github.com/open-policy-agent/opa/releases/tag/v1.4.2)
+Giá trị SHA-256 của `opa_linux_amd64_static` v1.23.0 đã đối chiếu với tệp `.sha256` của bản phát hành ngày 03/12/2026 là `5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a`. Bản tải cho hệ điều hành khác dùng checksum tương ứng với chính artifact đó (ví dụ `opa_darwin_arm64_static`: `d20ed65d9aefffa419eb59a270f95f00104d98177649c292eb2761eaa1e03651`, đã kiểm `shasum -a 256 -c`). Từ OPA 1.0, cú pháp Rego v1 là mặc định: dùng `if` và `contains`, không cần `import rego.v1`. [Phát hành OPA 1.23.0](https://github.com/open-policy-agent/opa/releases/tag/v1.23.0)
 
 ## S4 · Chạy và dọn Marquez
 
@@ -81,3 +86,65 @@ Giá trị SHA-256 đã xác minh là `2c0ccdbbe0b8e2a5d12d9c42d92f1f34f494ffb32
 ## S5 · Mock và rà soát
 
 Giữ `LLM_MODE=mock` khi chạy phép kiểm. `run` gọi `review`, ghi bản nháp và kết quả. Bốn mã sai lệch là `PHONE_CLASSIFICATION`, `AMOUNT_REQUIRED`, `STATUS_ENUM`, `PRIMARY_KEY`. Tách bản nháp khỏi hợp đồng hiện hành. Đối chiếu phân loại, thuộc tính required, enum và khóa chính. Mock đã ghi một lượt 0 USD. Live là tùy chọn và có giới hạn 10 lượt, trần 0,05 USD mỗi phiên. Đầu ra của mô hình thật không ổn định: prompt cần mô tả cấu trúc ODCS mong đợi, và bản nháp không đọc được thành YAML hoặc sai cấu trúc phải được ghi nhận là một vấn đề (bản tham chiếu dùng mã `INVALID_DRAFT`) thay vì làm chương trình dừng. [Môi trường và giá](../ENVIRONMENT.md)
+
+## S11–S14 · Chạy với công cụ thật
+
+Phép kiểm S11–S14 chạy offline trên fixture. Các bước dưới đây là tùy chọn, dùng để so bản mô phỏng với công cụ thật. Bản đồ công cụ và phiên bản ở [ECOSYSTEM](ECOSYSTEM.md).
+
+### S11 · DAG Airflow phát OpenLineage
+
+Cài Airflow vào một venv riêng, không cài vào venv của lab. Dùng file constraints để có provider OpenLineage đúng bản đi kèm (2.21.0 với Airflow 3.4.0).
+
+```sh
+uv venv -p 3.12 /tmp/af/.venv
+uv pip install -p /tmp/af/.venv/bin/python "apache-airflow==3.4.0" apache-airflow-providers-openlineage \
+  --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.12.txt
+```
+
+Chạy từ thư mục có `run.py`. Venv của lab (`.venv`) chạy pipeline, venv Airflow chỉ điều phối.
+
+```sh
+export AIRFLOW_HOME=/tmp/af-home N20_LAB_ROOT="$PWD"
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/infra/airflow/dags" AIRFLOW__CORE__LOAD_EXAMPLES=False
+export AIRFLOW__OPENLINEAGE__NAMESPACE=t2d20
+export AIRFLOW__OPENLINEAGE__TRANSPORT='{"type": "file", "log_file_path": "/tmp/af-home/ol.jsonl", "append": true}'
+/tmp/af/.venv/bin/airflow db migrate
+/tmp/af/.venv/bin/airflow dags test n20_orders_daily
+```
+
+Kiểm từng sự kiện bằng helper của lab:
+
+```sh
+python -c "import json; from stretch.ol_facets import validate_full; [validate_full(json.loads(l)) for l in open('/tmp/af-home/ol.jsonl')]; print('OK')"
+```
+
+Kết quả ngày 03/12/2026:
+
+- Khi core đã hoàn thành: 7 sự kiện, gồm START/COMPLETE cho ba task và COMPLETE cho DAG. Cả 7 qua `validate_full`.
+- Khi core còn TODO: `quality_gate` lỗi, chỉ có 3 sự kiện (START và FAIL của task, FAIL của DAG), và task sau không chạy. Đây cũng là lineage hợp lệ, cùng hình dạng với ca lỗi trong fixture S11.
+
+Lưu ý: `airflow dags test` không phát START cho DAG, và tên dataset lấy theo path của URI Asset (`/source/orders`), khác tên trong fixture (`source.orders`). Chi tiết ở [ECOSYSTEM](ECOSYSTEM.md#s11--sự-kiện-airflow-thật-trông-thế-nào). Xóa `/tmp/af-home` và `results/airflow/` khi xong.
+
+### S12 · MLflow
+
+```sh
+uv sync --locked --extra obs
+python -m pytest tests/stretch/test_s11_s14.py -q -k s12
+```
+
+Phép kiểm round-trip dùng backend sqlite trong thư mục tạm. Backend file store của MLflow 3 không ghi được dataset input.
+
+### S13 · Prometheus và Pushgateway
+
+```sh
+docker compose --profile obs up -d
+python -c "import json; from stretch.quality_metrics import render_metrics, push_metrics; d = json.load(open('tests/fixtures/s13/quality.json')); push_metrics(render_metrics(d['rules'], 'WARN', d['finished_at']), 'http://127.0.0.1:29204')"
+curl -fsS 'http://127.0.0.1:29205/api/v1/query?query=n20_quality_rule_pass_ratio'
+docker compose --profile obs down -v
+```
+
+Pushgateway ở cổng 29204, Prometheus ở 29205, chỉ bind `127.0.0.1`. Prometheus scrape Pushgateway mỗi 15 giây với `honor_labels: true` để giữ nhãn `job` của batch ([infra/prometheus.yml](../infra/prometheus.yml)). Đổi cổng bằng `LAB_PUSHGATEWAY_PORT` và `LAB_PROMETHEUS_PORT`. Lượt kiểm ngày 03/12/2026: push trả 200, truy vấn trả Q01 = 1 và Q03 = 0,9825 với `job=n20_quality`.
+
+### S14 · Retention
+
+Không cần công cụ ngoài. Đọc mục Retention trong [LEGAL_NOTES](LEGAL_NOTES.md#retention-s14) trước khi cài.
