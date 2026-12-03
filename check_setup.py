@@ -18,7 +18,12 @@ def chay(py, *args, timeout=300):
 
 
 venv = next((p for p in (G / ".venv/bin/python", G / ".venv/Scripts/python.exe") if p.is_file()), None)
-if venv is None:
+# Trong container của lab (Dockerfile), venv nằm ở VIRTUAL_ENV=/opt/venv chứ không ở .venv của repo.
+ngoai = Path(os.environ.get("VIRTUAL_ENV", "")) / "bin/python" if os.environ.get("VIRTUAL_ENV") else None
+if venv is None and ngoai is not None and ngoai.is_file():
+    py = ngoai
+    print(f"✓ Dùng venv {ngoai.parent.parent}")
+elif venv is None:
     print("✗ Chưa có .venv: chạy `uv sync --locked` trong thư mục repo trước"); ok = False
     py = Path(sys.executable)
 else:

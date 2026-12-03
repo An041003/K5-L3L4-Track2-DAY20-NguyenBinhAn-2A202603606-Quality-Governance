@@ -19,7 +19,7 @@ Nhóm nền tảng cần công bố bảng `orders` cho dashboard, tập huấn 
 
 **Hình thức:** bài cá nhân, khoảng 210 phút theo kế hoạch: 120 phút trên lớp (CP1–CP3) và 90 phút sau lớp (CP4–CP6). Cài đặt và CP0 làm trước buổi. Thời gian pilot từ starter là `CHƯA ĐO`.
 
-**Dành cho ai:** đã quen Python và SQL ở mức viết hàm, JOIN và GROUP BY. Core chạy cục bộ với DuckDB nhúng, chế độ mock và dữ liệu tổng hợp; **không cần Docker, không cần key**. Docker chỉ cần cho S4 (Marquez) và S13 (Prometheus). Mở [`docs/lab/huong-dan-hoc-vien-ngay-20.html`](docs/lab/huong-dan-hoc-vien-ngay-20.html) bằng trình duyệt để xem việc từng mốc, và [`docs/lab/timer-lab-20.html`](docs/lab/timer-lab-20.html) để bấm giờ trên lớp. [Xem các mốc và lệnh tự kiểm](CHECKPOINTS.md).
+**Dành cho ai:** đã quen Python và SQL ở mức viết hàm, JOIN và GROUP BY. Core chạy cục bộ với DuckDB nhúng, chế độ mock và dữ liệu tổng hợp; **không cần Docker, không cần key**. Docker chỉ cần cho S4 (Marquez) và S13 (Prometheus), hoặc khi muốn chạy cả lab trong container thay vì cài uv. Mở [`docs/lab/huong-dan-hoc-vien-ngay-20.html`](docs/lab/huong-dan-hoc-vien-ngay-20.html) bằng trình duyệt để xem việc từng mốc, và [`docs/lab/timer-lab-20.html`](docs/lab/timer-lab-20.html) để bấm giờ trên lớp. [Xem các mốc và lệnh tự kiểm](CHECKPOINTS.md).
 
 **Sau buổi học bạn làm được:**
 - đo **sáu chiều chất lượng** theo đúng đơn vị đo (grain), mẫu số và nguồn đối chứng, và biết khi nào kết quả là `NO_DATA` chứ không phải `PASS`;
@@ -36,6 +36,8 @@ Nhóm nền tảng cần công bố bảng `orders` cho dashboard, tập huấn 
 uv sync --locked
 python3 check_setup.py
 ```
+
+Không muốn cài uv và Python lên máy thì chạy trong Docker: `docker compose build lab`, rồi `docker compose run --rm lab python check_setup.py`. Image có sẵn extra GX, OPA và datacontract-cli cho stretch; xem [SETUP](docs/SETUP.md#cách-khác-chạy-trong-docker).
 
 Khi thấy `Sẵn sàng`, máy đã chạy được preflight, thu thập được bộ test công khai và chạy được baseline của lab. Bản khởi đầu còn TODO nên nhiều test báo lỗi; `check_setup.py` chỉ kiểm môi trường, không kiểm bài.
 
@@ -147,6 +149,7 @@ lib/, lab_api.py     harness và giao diện cấp sẵn (frozen)
 schemas/, data/      schema OpenLineage, dữ liệu tổng hợp (frozen)
 tests/               phép kiểm công khai, fixture, tests/stretch/
 infra/               DAG Airflow mẫu (S11), cấu hình Prometheus (S13)
+Dockerfile           image lab: uv, gói theo uv.lock, OPA, datacontract-cli (compose service lab)
 docs/                SETUP, GUIDE, PSEUDOCODE, CONTRACTS, LINEAGE, POLICY, STRETCH, ECOSYSTEM, LEGAL_NOTES
 docs/lab/            hướng dẫn học viên và đồng hồ lab (mở bằng trình duyệt)
 docs/templates/      mẫu REPORT và REFLECTION cho run.py init-report

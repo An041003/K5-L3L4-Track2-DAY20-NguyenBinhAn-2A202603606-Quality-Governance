@@ -36,6 +36,40 @@ Thực hiện ngoài giờ học. Dùng Python 3.12 và uv 0.13.10. Trên Window
 
 4. Chạy `python run.py preflight`. Kết quả đạt in `OK` kèm phiên bản gói và ghi `results/preflight.json`. Chạy `python run.py baseline` để hoàn thành [CP0](GUIDE.md#cp0--quan-sát-baseline).
 
+## Cách khác: chạy trong Docker
+
+Nếu không muốn cài uv và Python lên máy, dùng image của lab. Image dựng từ `Dockerfile` ở gốc repo và có sẵn:
+
+- Python 3.12 và uv 0.13.10;
+- toàn bộ gói theo `uv.lock`, kể cả extra `gx` và `obs`;
+- OPA 1.23.0 cho S3, đã kiểm SHA-256;
+- datacontract-cli 1.2.12 tải sẵn cho S2, nên S2 chạy được cả khi không có mạng.
+
+Code không nằm trong image. Compose gắn thư mục repo vào `/lab`, nên file sửa trên máy hiện ngay trong container và kết quả ghi thẳng vào `results/` trên máy. Cần Docker Desktop hoặc Docker Engine có Compose v2. Image khoảng 570 MB. Lần build đầu cần mạng.
+
+```sh
+docker compose build lab
+docker compose run --rm lab python check_setup.py    # in "Sẵn sàng"
+docker compose run --rm lab python run.py baseline
+docker compose run --rm lab python run.py test
+docker compose run --rm lab python run.py all
+docker compose run --rm lab python evaluate.py
+```
+
+- Service `lab` thuộc profile `lab`, nên `python run.py up` không dựng nó.
+- Container chạy với uid:gid 1000:1000. Trên Linux, nếu uid của bạn khác thì đặt `LAB_UID=$(id -u) LAB_GID=$(id -g)` trước lệnh `docker compose`, để file trong `results/` thuộc về bạn.
+- Mở shell trong container bằng `docker compose run --rm lab bash`.
+
+S4 trong Docker chạy theo ba bước:
+
+```sh
+POSTGRES_PASSWORD=$(openssl rand -hex 16) docker compose --profile marquez up -d --wait
+docker compose run --rm lab python -m pytest -m docker tests/stretch/test_s4_marquez.py -q
+docker compose --profile marquez down -v
+```
+
+Container gọi Marquez qua mạng nội bộ của compose (`LAB_MARQUEZ_URL=http://api:5000`), không qua cổng 29201.
+
 ## Dung lượng chuẩn bị
 
 | Thành phần | Core | Tùy chọn |
