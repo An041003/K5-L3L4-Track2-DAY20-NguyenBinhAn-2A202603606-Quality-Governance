@@ -1,0 +1,62 @@
+name: t2d20
+services:
+  db:
+    profiles: [marquez]
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_DB: marquez
+      POSTGRES_USER: marquez
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    mem_limit: 384m
+    pids_limit: 96
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, marquez, -d, marquez]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    profiles: [marquez]
+    image: marquezproject/marquez:0.51.1@sha256:0721c976cff17d8b14f7949d85d6dac9c7ea37cb9fe857caa19833730fcb1a50
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MARQUEZ_CONFIG: /etc/marquez/lab.yml
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      JAVA_OPTS: -Xmx640m -XX:ActiveProcessorCount=2
+    mem_limit: 1024m
+    pids_limit: 128
+    volumes:
+      - ./infra/marquez.yml:/etc/marquez/lab.yml:ro
+    ports:
+      - 127.0.0.1:${LAB_MARQUEZ_API_PORT:-29201}:5000
+      - 127.0.0.1:${LAB_MARQUEZ_ADMIN_PORT:-29202}:5001
+    healthcheck:
+      test: [CMD, curl, -fsS, "http://127.0.0.1:5001/healthcheck"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  web:
+    profiles: [marquez]
+    image: marquezproject/marquez-web:0.51.1@sha256:7312112ca0e611b0a37b00d3da6a677485ae4a97622b23d3ae24d849a927868b
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      MARQUEZ_HOST: api
+      MARQUEZ_PORT: 5000
+      WEB_PORT: 3000
+      REACT_APP_ADVANCED_SEARCH: "false"
+    mem_limit: 256m
+    pids_limit: 96
+    ports:
+      - 127.0.0.1:${LAB_MARQUEZ_WEB_PORT:-29203}:3000
+    healthcheck:
+      test: [CMD, node, -e, "require('http').get('http://127.0.0.1:3000/', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:
