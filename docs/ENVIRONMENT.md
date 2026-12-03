@@ -1,6 +1,6 @@
 # Môi trường chạy
 
-Các phiên bản sau đã chạy trên Linux x86-64 ngày 29/11/2026. Ghim phụ thuộc nằm trong `pyproject.toml`, `uv.lock` và các lock pip.
+Các phiên bản sau đã chạy ngày 03/12/2026 trong image `lab` dựng cho `linux/amd64` (xem [SETUP](SETUP.md#cách-khác-chạy-trong-docker)). Trong lần chạy đó, core, evaluate, test stretch và bộ chấm đều đạt. Ghim phụ thuộc nằm trong `pyproject.toml`, `uv.lock`, các lock pip và `Dockerfile`.
 
 | Thành phần | Phiên bản đã chạy |
 |---|---|
@@ -8,10 +8,13 @@ Các phiên bản sau đã chạy trên Linux x86-64 ngày 29/11/2026. Ghim ph�
 | DuckDB, PyYAML, jsonschema | 2.0.1, 6.0.3, 4.26.0 |
 | pytest và pytest-timeout | 8.4.2 và 2.4.0 |
 | S1 · Great Expectations | 1.25.0 |
-| S2 · datacontract-cli | 1.2.11 |
-| S3 · OPA | 1.4.2, Linux amd64 tĩnh |
-| S4 · Docker Engine và Compose | 29.1.3 và 2.40.3+ds1-0ubuntu1 |
+| S2 · datacontract-cli | 1.2.12, tải sẵn trong image |
+| S3 · OPA | 1.23.0, Linux amd64 tĩnh, đã kiểm SHA-256 |
+| S12, S13 · mlflow-skinny, prometheus-client | 3.18.0, 0.26.0 |
+| S4 · Docker Engine và Compose | 29.7.2 và 5.4.0 (Docker Desktop) |
 | S4 · Marquez API, web và Postgres | 0.51.1, 0.51.1 và 16.16 qua image 16-alpine. Digest trong `compose.yaml`. |
+
+Image amd64 chạy giả lập x86-64 trên máy Apple Silicon. Ba container Marquez chạy bản arm64 gốc của máy. Image `linux/arm64` cũng đã chạy đạt với cùng các phiên bản. Số đo thời gian và RAM trong [BENCHMARK](BENCHMARK.md) vẫn là số đo chạy thẳng trên Linux x86-64 ngày 29/11/2026, với datacontract-cli 1.2.11 và OPA 1.4.2. Không đo lại trong lần này, vì giả lập làm sai lệch số đo.
 
 Runtime chấp nhận Python 3.11–3.13, chọn 3.12 để tái hiện phép đo. Core dùng một process Python với DuckDB nhúng, cấu hình DuckDB 2 thread và `memory_limit=256MB`.
 
