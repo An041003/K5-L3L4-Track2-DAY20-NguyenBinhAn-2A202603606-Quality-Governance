@@ -17,6 +17,10 @@ Mức bằng chứng: **chạy thật** là đã chạy công cụ thật và ki
 | S1 · bộ kiểm chất lượng | Great Expectations | theo `requirements-gx.lock` | Chạy thật | Soda Core 4 là lựa chọn thay thế dạng hợp đồng YAML (`soda contract verify`); lab không cài. |
 | S14 · retention | `slaProperties` retention của ODCS; Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP | | Mô phỏng logic | Căn cứ ở [LEGAL_NOTES](LEGAL_NOTES.md). |
 | Catalog | DataHub, OpenMetadata, Unity Catalog OSS | xem bảng catalog | Chỉ tài liệu | Lab không dựng catalog. |
+| CP1 Q04 · miền giá trị | dbt `accepted_values` (slide s28) | dbt ≥ 1.10.5 | Chỉ tài liệu | Từ dbt 1.10.5, tham số của test đặt dưới khóa `arguments`. Miền phải có `refunded` như hợp đồng của lab. |
+| S6 · quan sát dữ liệu | Elementary `volume_anomalies`, `freshness_anomalies` (slide s56) | | Mô phỏng logic | `baseline_band` của S6 làm cùng phép tính với `anomaly_sensitivity: 3` và `anomaly_direction: drop` trên lịch sử cùng khung giờ. Elementary học dải từ cửa sổ huấn luyện (mặc định 14 ngày). |
+| CP5 · PII tiếng Việt | Microsoft Presidio (slide s94) | | Chỉ tài liệu | Xem [ghi chú ngoài lab](#ghi-chú-ngoài-lab). |
+| S5 · model cục bộ | Ollama + Qwen3-1.7B (slide s97) | `qwen3:1.7b` | Tùy chọn | Xem [STRETCH](STRETCH.md#s5--mock-và-rà-soát). |
 
 ## S11 · Sự kiện Airflow thật trông thế nào
 
@@ -41,6 +45,10 @@ Bản mô phỏng trong S11 đặt tên giống provider để học viên so đ
 
 Gợi ý cho bài nói: lab dùng Marquez vì nhẹ và là bản tham chiếu. Sự kiện `events.jsonl` của lab là RunEvent chuẩn, nên về nguyên tắc gửi được sang DataHub hoặc OpenMetadata bằng HTTP transport. Lab chưa kiểm điều này; muốn khẳng định thì phải chạy thật.
 
+## Ghi chú ngoài lab
+
+Presidio nhận được số điện thoại Việt Nam khi cấu hình `PhoneRecognizer(supported_regions=["VN"])` trong mã Python; tệp cấu hình YAML không đặt được tham số này. Presidio Analyzer còn cần một model NLP của spaCy hoặc tương đương, nặng hơn nhiều so với phần còn lại của lab. Vì vậy CP5 dùng regex và span có kiểm precision/recall; lab không cài Presidio. Ai muốn thử có thể so detector của CP5 với Presidio trên cùng ghi chú tự do.
+
 ## Nguồn
 
 - [Tài liệu OpenLineage của DataHub](https://docs.datahub.com/docs/lineage/openlineage), [PR #19733 về phân quyền endpoint](https://github.com/datahub-project/datahub/pull/19733)
@@ -48,4 +56,7 @@ Gợi ý cho bài nói: lab dùng Marquez vì nhẹ và là bản tham chiếu. 
 - [Bản phát hành Unity Catalog](https://github.com/unitycatalog/unitycatalog/releases), [Issue #1961 về 0.7.0 RC1](https://github.com/unitycatalog/unitycatalog/issues/1961)
 - [Tham chiếu ngôn ngữ hợp đồng Soda v4](https://docs.soda.io/soda-v4/reference/contract-language-reference)
 - [Provider OpenLineage của Airflow](https://airflow.apache.org/docs/apache-airflow-providers-openlineage/stable/index.html), [constraints-3.4.0](https://raw.githubusercontent.com/apache/airflow/constraints-3.4.0/constraints-3.12.txt)
+- [Elementary `volume_anomalies`](https://docs.elementary-data.com/data-tests/anomaly-detection-tests/volume-anomalies), [cửa sổ huấn luyện](https://docs.elementary-data.com/data-tests/anomaly-detection-configuration/training-period)
+- [Presidio CHANGELOG](https://raw.githubusercontent.com/microsoft/presidio/main/CHANGELOG.md), [issue #2502 về vùng của PhoneRecognizer](https://github.com/data-privacy-stack/presidio/issues/2502)
+- [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [Ollama `qwen3:1.7b`](https://ollama.com/library/qwen3:1.7b-q4_K_M), [Ollama issue #17969 về thinking qua `/v1`](https://github.com/ollama/ollama/issues/17969), [OpenRouter Qwen3-1.7B](https://openrouter.ai/qwen/qwen3-1.7b)
 - [MLflow dataset tracking](https://mlflow.org/docs/latest/ml/dataset/), [Prometheus exposition format](https://prometheus.io/docs/instrumenting/exposition_formats/), [Pushgateway](https://github.com/prometheus/pushgateway)

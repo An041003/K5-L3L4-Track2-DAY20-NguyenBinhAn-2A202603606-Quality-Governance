@@ -24,7 +24,7 @@ Mọi phần mở rộng đều là TODO chưa cài: `stretch/gx_suite.py` (S1),
 | S3 | +2 | Hoàn thiện Rego theo s72, từ chối mặc định và đối chiếu 20 input với PDP. | `opa test policy/`, rồi `python -m pytest tests/stretch/test_s3_opa_parity.py -q`. Kỳ vọng 6 policy test và parity 20/20. |
 | S4 | +1 | Phát lại ca full vào Marquez, đối chiếu run ID và đồ thị. Ch7 s75–s82. | Theo quy trình bên dưới. Nộp `results/stretch/marquez_jobs.json`. |
 | S5 | +2 | Nháp ODCS từ tối đa 50 lần nhận đã lọc trường, rồi so hợp đồng chuẩn và phát hiện đủ 4 sai lệch mock. B-M1 s97. | `python stretch/draft_contract.py`, rồi `python -m pytest tests/stretch/test_s5_draft.py -q`. Nộp bản nháp, `draft_review.json` và `results/llm_usage.jsonl`. |
-| S6 | +1 | Đo volume theo cửa sổ 5 phút tương đương. Giảm từ 1.000 xuống 260 cho tỷ lệ 0,26 và `WARN` ở ngưỡng 0,75. Ch5 s49. | Gọi `volume_check` trên ca giảm và ca thấp điểm có baseline thấp. |
+| S6 | +2 | Quan sát dữ liệu sau công bố theo Ch5 s45–s58, gồm năm tín hiệu. `volume_check`: 1.000 → 260 cho tỷ lệ 0,26, `WARN` ở ngưỡng 0,75 (s49). `freshness_check`: kiểm lúc 08:20, mốc mới nhất 08:01, tuổi 19 phút > 15 phút nên `WARN` (s48). `baseline_band`: lịch sử 940, 984, 1.020 cùng khung giờ, dải trung bình ± 3 độ lệch chuẩn ≈ 861–1.102, hôm nay 260 cho z ≈ −18 nên `WARN` (s54, s56). `distribution_check`: tỷ trọng `paid` 22 %, 23 %, 21 % rồi còn 4 % nên `WARN` (s50). `slo_check`: 199/200 = 0,995 ≥ 0,99 nên `PASS`, còn 0,5 ngân sách lỗi (s54). | `python -m pytest tests/stretch/test_s6_s8.py -q -k s6`. Kỳ vọng 5 test S6 đạt. |
 | S7 | +1 | Tìm feature xuất hiện sau mốc dự báo và đơn bị chia giữa nhiều split. Ch8 s85. | Gọi `check_training` trên hàng có `available_at > prediction_at` và một đơn có hai split. Kỳ vọng `HOLD` và hai nhóm ID nguyên nhân. |
 | S8 | +2 | Duyệt lineage để tìm tài sản chứa `customer_id`, phân loại `delete`, `retain_legal_hold` hoặc `escalate`, ghi mã lý do và audit. Ch7 s73, s75–s77. | `python stretch/erasure.py`. Nộp `results/stretch/erasure_plan.json`. |
 | S9 | +1 | Lệch đơn vị mà giữ kiểu (tình huống km → m của Track 5 Ngày 4). Đọc `unit` trong `customProperties` của ODCS, phân loại đổi đơn vị là major. Trên dữ liệu, so trung vị với nền; tỷ lệ ngoài [0,5; 2] thì `BLOCK`, rỗng thì `NO_DATA`. | Gọi `classify_unit_change` và `unit_drift_check` với `tests/fixtures/s9/contracts.json`. Kỳ vọng `ship_distance` km → m major và tỷ lệ 1000 `BLOCK`. |
@@ -88,6 +88,15 @@ Chạy trong container lab thì xem [SETUP](SETUP.md#cách-khác-chạy-trong-do
 ## S5 · Mock và rà soát
 
 Giữ `LLM_MODE=mock` khi chạy phép kiểm. `run` gọi `review`, ghi bản nháp và kết quả. Bốn mã sai lệch là `PHONE_CLASSIFICATION`, `AMOUNT_REQUIRED`, `STATUS_ENUM`, `PRIMARY_KEY`. Tách bản nháp khỏi hợp đồng hiện hành. Đối chiếu phân loại, thuộc tính required, enum và khóa chính. Mock đã ghi một lượt 0 USD. Live là tùy chọn và có giới hạn 10 lượt, trần 0,05 USD mỗi phiên. Đầu ra của mô hình thật không ổn định: prompt cần mô tả cấu trúc ODCS mong đợi, và bản nháp không đọc được thành YAML hoặc sai cấu trúc phải được ghi nhận là một vấn đề (bản tham chiếu dùng mã `INVALID_DRAFT`) thay vì làm chương trình dừng. [Môi trường và giá](ENVIRONMENT.md)
+
+Slide B-M1 s97 dùng Qwen3-1.7B. Muốn chạy model này trên máy, không cần key và không tốn phí, cài [Ollama](https://ollama.com/library/qwen3) rồi chạy:
+
+```sh
+ollama pull qwen3:1.7b
+LLM_MODE=live LLM_PROVIDER=ollama LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_MODEL=qwen3:1.7b python stretch/draft_contract.py
+```
+
+Khi đặt `LLM_PROVIDER=ollama` và `LLM_BASE_URL` trỏ về `127.0.0.1`, `localhost` hoặc `::1`, lab ghi đơn giá 0 cho model đó trong lượt gọi, không đòi key và không gửi key OpenRouter tới Ollama. Cần khai báo `LLM_PROVIDER` vì gateway Day 23 cũng chạy ở loopback nhưng chuyển tiếp tới provider tính phí, nên lượt gọi qua gateway vẫn giữ đơn giá và trần ngân sách. Với model tên bắt đầu bằng `qwen3`, lab thêm `/no_think` vào tin nhắn cuối để tắt chế độ suy luận, rồi bỏ khối `<think>…</think>` ở đầu câu trả lời. Model 1,7B thường viết YAML sai cấu trúc hơn model lớn, nên đây là dịp tốt để thấy mã `INVALID_DRAFT` hoạt động. Phép kiểm và chấm điểm vẫn dùng mock.
 
 ## S11–S14 · Chạy với công cụ thật
 

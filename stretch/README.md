@@ -9,7 +9,7 @@ Các điểm vào dưới đây là TODO chưa cài. Cách kiểm và tính đi�
 | S3 | `opa test policy/`, sau đó `python -m pytest tests/stretch/test_s3_opa_parity.py` | Quyết định Rego khớp PDP Python |
 | S4 | `python run.py up`, `python stretch/replay_lineage.py`, `python run.py down` | `results/stretch/marquez_jobs.json` |
 | S5 | `python stretch/draft_contract.py` | Báo cáo bốn lỗi và log chi phí chế độ mock |
-| S6 | `volume.volume_check` | Cảnh báo nếu tỷ lệ volume dưới 0,75 |
+| S6 | `volume.volume_check`, `freshness_check`, `baseline_band`, `distribution_check`, `slo_check` | Năm tín hiệu quan sát Ch5: volume, freshness, dải nền, phân phối và SLO |
 | S7 | `training_gate.check_training` | ID feature đến sau giờ dự báo và đơn trùng split |
 | S8 | `python stretch/erasure.py` | Kế hoạch xoá theo tài sản dẫn xuất |
 | S9 | `unit_drift.classify_unit_change`, `unit_drift.unit_drift_check` | Đổi đơn vị major và tỷ lệ trung vị |

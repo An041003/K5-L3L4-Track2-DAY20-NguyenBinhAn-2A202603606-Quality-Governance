@@ -9,7 +9,7 @@ from lib.runevent import NAMESPACE, PRODUCER, RUN_SCHEMA, validate
 PARENT_SCHEMA = "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json"
 JOB_TYPE_SCHEMA = "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json"
 # Facet tự định nghĩa phải có _schemaURL riêng; lab dùng URL tài liệu trong repo.
-MLFLOW_SCHEMA = "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/blob/main/docs/STRETCH.md#s12"
+MLFLOW_SCHEMA = "https://github.com/VinUni-AI20k/K5-L3L4-Track2-Day20-Quality-Governance-Student/blob/main/docs/STRETCH.md#s12--mlflow"
 
 __all__ = ["NAMESPACE", "PRODUCER", "PARENT_SCHEMA", "JOB_TYPE_SCHEMA", "MLFLOW_SCHEMA", "validate_full"]
 

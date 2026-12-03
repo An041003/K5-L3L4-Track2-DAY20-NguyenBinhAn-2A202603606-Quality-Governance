@@ -11,8 +11,8 @@ Thực hiện ngoài giờ học. Dùng Python 3.12 và uv 0.13.10. Trên Window
    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.13.10/install.ps1 | iex"
 
    uv python install 3.12
-   git clone https://github.com/VinUni-AI20k/K5-L3L4-Track2-Day20-Quality-Governance.git
-   cd K5-L3L4-Track2-Day20-Quality-Governance
+   git clone https://github.com/VinUni-AI20k/K5-L3L4-Track2-Day20-Quality-Governance-Student.git
+   cd K5-L3L4-Track2-Day20-Quality-Governance-Student
    ```
 
    Mở shell mới nếu lệnh `uv` chưa có trong `PATH`. Địa chỉ repo lấy theo thông báo của lớp nếu khác.

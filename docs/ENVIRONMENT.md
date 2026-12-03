@@ -26,8 +26,9 @@ Có thể sao chép `.env.example` thành `.env` cục bộ. Biến shell ưu ti
 |---|---|
 | `LLM_MODE` | `mock` cho core, chấm và S5 tất định. `live` gọi provider. `replay` đọc cache `.cache/llm/` và báo lỗi nếu thiếu mục. |
 | `OPENROUTER_API_KEY`, `LLM_API_KEY` | Trống. Client dùng `LLM_API_KEY` nếu cấu hình gateway hoặc dùng key OpenRouter trong live. |
-| `LLM_BASE_URL` | `https://openrouter.ai/api/v1`. Gateway Day 23 tùy chọn dùng `http://127.0.0.1:29230/v1`. |
-| `LLM_MODEL`, `LLM_MODEL_BACKUP` | `google/gemini-2.5-flash-lite`, `openai/gpt-4.1-nano`. |
+| `LLM_BASE_URL` | `https://openrouter.ai/api/v1`. Gateway Day 23 tùy chọn dùng `http://127.0.0.1:29230/v1`. Ollama cục bộ dùng `http://127.0.0.1:11434/v1` cùng `LLM_PROVIDER=ollama`, không cần key và tính 0 USD. |
+| `LLM_PROVIDER` | Trống. Chỉ đặt `ollama` khi gọi Ollama trên máy; gateway loopback không có biến này vẫn tính giá và trần ngân sách. |
+| `LLM_MODEL`, `LLM_MODEL_BACKUP` | `google/gemini-2.5-flash-lite`, `openai/gpt-4.1-nano`. Muốn chạy Qwen3-1.7B như slide s97 thì dùng `qwen3:1.7b` qua Ollama ([STRETCH](STRETCH.md#s5--mock-và-rà-soát)); OpenRouter hiện không có provider nào phục vụ Qwen3-1.7B. |
 | `LLM_MAX_USD` | `0.05`, trần chi phí mỗi phiên. S5 có giới hạn 10 lượt. |
 | `LAB_PORT_BASE` | `29200` cục bộ. `29400` trong môi trường kiểm chứng Linux dùng chung. |
 | `COMPOSE_PROJECT_NAME` | `t2d20` cục bộ. Máy dùng chung cấp tên `vin-t2d20-<mục-đích>`. |

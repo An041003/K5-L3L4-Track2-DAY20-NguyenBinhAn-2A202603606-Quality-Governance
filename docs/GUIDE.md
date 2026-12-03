@@ -8,12 +8,15 @@ Slide trình bày khái niệm và ví dụ rút gọn. Khi hai bên khác nhau,
 
 | Slide | Slide trình bày | Lab thực hiện |
 |---|---|---|
-| s12, s13 | Tỉ lệ chỉ tính cặp ghép được, báo riêng phần thiếu đối chứng | Q01, Q02 tính thiếu đối chứng là vi phạm trong mẫu số, vì dữ liệu chưa đối chứng được thì chưa được công bố |
+| s12, s13 | Tỉ lệ chỉ tính cặp ghép được, báo riêng phần thiếu đối chứng; ghép theo `order_id` | Q01, Q02 tính thiếu đối chứng là vi phạm trong mẫu số, vì dữ liệu chưa đối chứng được thì chưa được công bố. Q01 ghép ledger theo `(order_id, source_seq)`, Q02 ghép snapshot theo `(order_id, cutoff_utc)`, vì một đơn có nhiều lần nhận và nhiều mốc chốt |
 | s14 | Completeness trên `status` | Q03 kiểm `customer_id` |
 | s15 | Validity là `amount_vnd < 0` | Q04 kiểm thêm kiểu nguyên, NULL và miền `status` |
+| s17 | Timeliness tính bằng `received_at − event_at` | Envelope gọi thời điểm nhận là `ingest_ts`, nên Q06 tính `ingest_ts − event_at` |
 | s21 | Sự kiện đến muộn quá 1 % thì cảnh báo | Q06 đạt khi ít nhất 95 % đúng hạn; sự kiện muộn được ghi riêng ở `late_receipt_notice` |
-| s72 | Package `orders.authz`, input phẳng `input.role`, `input.view_region` | Package `orders_authz`, input `{principal, request}` |
-| s94–s98 | Presidio, OPA, Marquez, `datacontract`, Qwen3 là đường thực hành; kế hoạch 60/60/45/45 phút; nộp ảnh đồ thị | Core dùng regex, PDP Python, RunEvent JSONL và `contract_gate`; OPA là S3, Marquez là S4, `datacontract` là S2, bản nháp bằng LLM là S5 (mock hoặc API); nộp `graph.mmd` và `impact.json`; thời lượng theo [CHECKPOINTS](../CHECKPOINTS.md) |
+| s28 | dbt `accepted_values` với `[pending, paid, cancelled]` | Miền `status` của hợp đồng có thêm `refunded` ([CONTRACTS](CONTRACTS.md)). Chép miền từ slide sẽ đánh dấu sai đơn hoàn tiền ở Q04. Từ dbt 1.10.5, tham số của test đặt dưới khóa `arguments` |
+| s45–s58 | Freshness 15 phút của bảng đã công bố; volume và distribution so với dải nền học từ lịch sử; SLO 99 % | Q06 là hạn 300 s cho từng lần nhận, khác freshness của bảng. Bốn tín hiệu của slide nằm ở S6: `freshness_check`, `baseline_band` (trung bình ± 3 độ lệch chuẩn, như `volume_anomalies` của Elementary), `distribution_check` và `slo_check`, dùng đúng số liệu s48, s50, s54 |
+| s72 | Package `orders.authz`, input phẳng `input.role`, `input.view_region`, trả `allow` | Package `orders_authz`, input `{principal, request}`. Rego trả cả `allow` và `reason` theo thứ tự mã trong [POLICY](POLICY.md); vùng lấy từ registry, không lấy từ request |
+| s94–s98 | Presidio, OPA, Marquez, `datacontract`, Qwen3 là đường thực hành; kế hoạch 60/60/45/45 phút; nộp ảnh đồ thị | Core dùng regex, PDP Python, RunEvent JSONL và `contract_gate`; OPA là S3, Marquez là S4, `datacontract` là S2, bản nháp bằng LLM là S5 (mock, API, hoặc Qwen3-1.7B cục bộ qua Ollama); nộp `graph.mmd` và `impact.json`; thời lượng theo [CHECKPOINTS](../CHECKPOINTS.md). Presidio không cài vào lab, xem ghi chú ở [ECOSYSTEM](ECOSYSTEM.md#ghi-chú-ngoài-lab) |
 
 ## CP0 · Quan sát baseline
 
