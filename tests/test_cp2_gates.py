@@ -1,4 +1,5 @@
 from copy import deepcopy
+from dataclasses import replace
 import subprocess
 import sys
 
@@ -97,3 +98,26 @@ def test_exit_codes(tmp_path):
         assert result.returncode == expected, (
             f"Mã thoát ca {case} phải là {expected}. {result.stderr.decode().strip()}"
         )
+
+
+def test_payload_covers_business_fields_only():
+    raw, _ = cp2("replay")
+    event = to_event(raw[0])
+    for field, value in [("customer_id", "C-9999"), ("status", "refunded"), ("amount_vnd", 1),
+                         ("currency", "USD"), ("delivery_note", "Giao giờ hành chính")]:
+        assert replace(event, **{field: value}).payload != event.payload, (
+            f"Đổi {field} là đổi dữ liệu nghiệp vụ"
+        )
+    assert replace(event, ingest_id="i-999").payload == event.payload, (
+        "ingest_id chỉ là metadata lần nhận"
+    )
+
+
+def test_delivery_note_conflict_quarantines_whole_group():
+    raw, _ = cp2("replay")
+    raw[0]["after"]["delivery_note"] = "Ghi chú ban đầu"
+    raw[1]["after"]["delivery_note"] = "Ghi chú đã thay đổi"
+    result = deduplicate([to_event(row) for row in raw])
+    assert not result.kept and result.quarantined_ids == ["i-002", "i-003"], (
+        "Cùng khóa nguồn nhưng khác delivery_note là xung đột, không phải replay"
+    )

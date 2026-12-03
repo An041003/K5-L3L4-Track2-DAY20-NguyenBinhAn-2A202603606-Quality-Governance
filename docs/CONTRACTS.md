@@ -64,6 +64,7 @@ Các chuỗi dưới đây là một phần của giao diện; phép kiểm so �
 | 6 | `BAD_TIMESTAMP` | `after.event_at` hoặc `ingest_ts` không được `parse_utc` chấp nhận |
 | 7 | `BAD_INGEST_ID` | `ingest_id` không phải chuỗi, hoặc rỗng sau trim |
 
+- `Event.payload` gồm mọi trường nghiệp vụ trong `after`, kể cả `delivery_note`. `ingest_id` và `ingest_ts` chỉ mô tả lần nhận nên không biến replay thành xung đột.
 - `DedupResult`: `kept` giữ một `Event` cho mỗi khóa không xung đột (lần nhận nhỏ nhất theo `(ingest_ts, ingest_id)`); `replayed_ids` và `quarantined_ids` là danh sách `ingest_id` đã sắp xếp.
 - `GateResult.decision`: `PUBLISH` hoặc `HOLD`. `reason`: `UPSTREAM_HOLD`, `EMPTY_SILVER`, `GROUP_MISMATCH`, `RECONCILED`, xét theo thứ tự này. `group_diffs` và `order_diffs` lấy từ `lib/db.py` (`compare_groups` trả bộ ba `(upstream_hold, silver_count, group_diffs)`; lệch cutoff được trả như một phần tử của `group_diffs`).
 

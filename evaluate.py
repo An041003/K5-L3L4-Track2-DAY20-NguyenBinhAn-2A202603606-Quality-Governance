@@ -39,7 +39,8 @@ CRITERIA = tuple(
               "test_bronze_quarantine_reference", "gate.json"),
     criterion("R2.replay", 3, "cp2_gates", "test_replay_keeps_one_row", "gate.json"),
     criterion("R2.conflict", 4, "cp2_gates", "test_conflict_quarantines_whole_group "
-              "test_conflict_checked_before_row_rules", "gate.json"),
+              "test_conflict_checked_before_row_rules "
+              "test_delivery_note_conflict_quarantines_whole_group", "gate.json"),
     criterion("R2.groups", 4, "cp2_gates", "test_hold_keeps_previous_pointer", "gate.json"),
     criterion("R2.pointer", 2, "cp2_gates", "test_hold_keeps_previous_pointer test_exit_codes", "gate.json"),
     criterion("R2.publish", 1, "cp2_gates", "test_good_candidate_publishes test_rerun_idempotent", "gate.json"),

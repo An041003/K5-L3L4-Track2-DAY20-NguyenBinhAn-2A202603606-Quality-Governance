@@ -47,10 +47,13 @@ class Event:
 
     @property
     def payload(self):
+        # Every business field counts; ingest_id and ingest_ts describe the
+        # receipt, so a resend with new receipt metadata stays a replay.
         # JSON distinguishes integer, float, string and boolean amounts.
         from lib.io import canonical
         return canonical([self.order_id, self.customer_id, self.status,
-                          self.amount_vnd, self.currency, self.event_at])
+                          self.amount_vnd, self.currency, self.event_at,
+                          self.delivery_note])
 
 
 @dataclass
